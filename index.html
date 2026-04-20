@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>HireMind | Intelligent Memory Hiring</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>HireMind | Intelligent Memory Hiring</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -81,250 +87,2743 @@
             },
         }
     </script>
-<style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
         .glass-panel {
             background: rgba(28, 21, 47, 0.7);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
         }
+
         .text-glow {
             text-shadow: 0 0 20px rgba(163, 166, 255, 0.4);
         }
+
         .electric-gradient {
             background: linear-gradient(135deg, #a3a6ff 0%, #6063ee 100%);
         }
+
         .ghost-border {
             border: 1px solid rgba(74, 68, 92, 0.2);
         }
+
+        /* How It Works connector line */
+        .step-connector {
+            position: absolute;
+            top: 2.25rem;
+            left: calc(50% + 2.25rem);
+            width: calc(100% - 4.5rem);
+            height: 2px;
+            background: linear-gradient(90deg, rgba(163, 166, 255, 0.3), rgba(193, 128, 255, 0.3));
+        }
+
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -3px;
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid rgba(193, 128, 255, 0.5);
+            border-right: 2px solid rgba(193, 128, 255, 0.5);
+            transform: rotate(45deg);
+        }
+
+        /* Step number pulse */
+        .step-number {
+            position: relative;
+        }
+
+        .step-number::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1px solid rgba(163, 166, 255, 0.2);
+            animation: stepPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes stepPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Testimonial card hover glow */
+        .testimonial-card {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 2rem;
+            background: linear-gradient(135deg, rgba(163, 166, 255, 0.15), rgba(193, 128, 255, 0.05), rgba(255, 109, 175, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+
+        .testimonial-card:hover::before {
+            opacity: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Star animation */
+        .star-filled {
+            color: #FFD700;
+            filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.3));
+        }
+
+        /* Demo section styles */
+        .demo-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(163, 166, 255, 0.03), transparent 30%);
+            animation: scanRotate 12s linear infinite;
+        }
+
+        @keyframes scanRotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .skill-bar {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .skill-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .match-score-ring {
+            transform: rotate(-90deg);
+        }
+
+        .match-score-ring circle {
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .demo-tag {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #a3a6ff;
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[type='text'],input:where(:not([type])),[type='email'],[type='url'],[type='password'],[type='number'],[type='date'],[type='datetime-local'],[type='month'],[type='search'],[type='tel'],[type='time'],[type='week'],[multiple],textarea,select{-webkit-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0px;padding-top:0.5rem;padding-right:0.75rem;padding-bottom:0.5rem;padding-left:0.75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000;}[type='text']:focus, input:where(:not([type])):focus, [type='email']:focus, [type='url']:focus, [type='password']:focus, [type='number']:focus, [type='date']:focus, [type='datetime-local']:focus, [type='month']:focus, [type='search']:focus, [type='tel']:focus, [type='time']:focus, [type='week']:focus, [multiple]:focus, textarea:focus, select:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);border-color:#2563eb}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");background-position:right 0.5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:initial;background-position:initial;background-repeat:unset;background-size:initial;padding-right:0.75rem;print-color-adjust:unset}[type='checkbox'],[type='radio']{-webkit-appearance:none;appearance:none;padding:0;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type='checkbox']{border-radius:0px}[type='radio']{border-radius:100%}[type='checkbox']:focus,[type='radio']:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}[type='checkbox']:checked,[type='radio']:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat}[type='checkbox']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='checkbox']:checked{-webkit-appearance:auto;appearance:auto}}[type='radio']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='radio']:checked{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus{border-color:transparent;background-color:currentColor}[type='checkbox']:indeterminate{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}@media (forced-colors: active) {[type='checkbox']:indeterminate{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus{border-color:transparent;background-color:currentColor}[type='file']{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type='file']:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-inset-1{inset:-0.25rem}.inset-0{inset:0px}.-left-20{left:-5rem}.-right-20{right:-5rem}.bottom-1\/4{bottom:25%}.bottom-8{bottom:2rem}.left-0{left:0px}.left-8{left:2rem}.right-8{right:2rem}.top-0{top:0px}.top-1\/4{top:25%}.z-10{z-index:10}.z-50{z-index:50}.mx-2{margin-left:0.5rem;margin-right:0.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-20{margin-bottom:5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-4{margin-top:1rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-8{height:2rem}.h-\[500px\]{height:500px}.h-full{height:100%}.min-h-\[921px\]{min-height:921px}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2{width:0.5rem}.w-2\/3{width:66.666667%}.w-\[500px\]{width:500px}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-\[3rem\]{border-radius:3rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-\[\#4a445c\]\/20{border-color:rgb(74 68 92 / 0.2)}.border-\[\#a3a6ff\]{--tw-border-opacity:1;border-color:rgb(163 166 255 / var(--tw-border-opacity, 1))}.border-primary\/20{border-color:rgb(163 166 255 / 0.2)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-\[\#100b20\]{--tw-bg-opacity:1;background-color:rgb(16 11 32 / var(--tw-bg-opacity, 1))}.bg-\[\#100b20\]\/70{background-color:rgb(16 11 32 / 0.7)}.bg-background{--tw-bg-opacity:1;background-color:rgb(16 11 32 / var(--tw-bg-opacity, 1))}.bg-on-surface{--tw-bg-opacity:1;background-color:rgb(234 225 255 / var(--tw-bg-opacity, 1))}.bg-outline-variant\/20{background-color:rgb(74 68 92 / 0.2)}.bg-primary\/10{background-color:rgb(163 166 255 / 0.1)}.bg-primary\/20{background-color:rgb(163 166 255 / 0.2)}.bg-secondary\/10{background-color:rgb(193 128 255 / 0.1)}.bg-secondary\/20{background-color:rgb(193 128 255 / 0.2)}.bg-surface{--tw-bg-opacity:1;background-color:rgb(16 11 32 / var(--tw-bg-opacity, 1))}.bg-surface-container{--tw-bg-opacity:1;background-color:rgb(28 21 47 / var(--tw-bg-opacity, 1))}.bg-surface-container-high{--tw-bg-opacity:1;background-color:rgb(34 27 55 / var(--tw-bg-opacity, 1))}.bg-surface-container-low{--tw-bg-opacity:1;background-color:rgb(21 16 39 / var(--tw-bg-opacity, 1))}.bg-surface-container-low\/30{background-color:rgb(21 16 39 / 0.3)}.bg-surface-variant{--tw-bg-opacity:1;background-color:rgb(40 33 64 / var(--tw-bg-opacity, 1))}.bg-tertiary{--tw-bg-opacity:1;background-color:rgb(255 109 175 / var(--tw-bg-opacity, 1))}.bg-tertiary\/10{background-color:rgb(255 109 175 / 0.1)}.bg-\[radial-gradient\(circle_at_50\%_50\%\2c rgba\(163\2c 166\2c 255\2c 0\.1\)\2c transparent\)\]{background-image:radial-gradient(circle at 50% 50%,rgba(163,166,255,0.1),transparent)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-background{--tw-gradient-from:#100b20 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 11 32 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-primary{--tw-gradient-from:#a3a6ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(163 166 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-secondary{--tw-gradient-to:#c180ff var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-12{padding:3rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-32{padding-top:8rem;padding-bottom:8rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-1{padding-bottom:0.25rem}.pt-20{padding-top:5rem}.text-left{text-align:left}.text-center{text-align:center}.font-\[\'Plus_Jakarta_Sans\'\]{font-family:'Plus Jakarta Sans'}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.1\]{line-height:1.1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.1em\]{letter-spacing:0.1em}.tracking-tight{letter-spacing:-0.025em}.tracking-tighter{letter-spacing:-0.05em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#6063ee\]{--tw-text-opacity:1;color:rgb(96 99 238 / var(--tw-text-opacity, 1))}.text-\[\#a3a6ff\]{--tw-text-opacity:1;color:rgb(163 166 255 / var(--tw-text-opacity, 1))}.text-\[\#afa7c3\]{--tw-text-opacity:1;color:rgb(175 167 195 / var(--tw-text-opacity, 1))}.text-\[\#eae1ff\]{--tw-text-opacity:1;color:rgb(234 225 255 / var(--tw-text-opacity, 1))}.text-background{--tw-text-opacity:1;color:rgb(16 11 32 / var(--tw-text-opacity, 1))}.text-on-primary{--tw-text-opacity:1;color:rgb(15 0 164 / var(--tw-text-opacity, 1))}.text-on-surface{--tw-text-opacity:1;color:rgb(234 225 255 / var(--tw-text-opacity, 1))}.text-on-surface-variant{--tw-text-opacity:1;color:rgb(175 167 195 / var(--tw-text-opacity, 1))}.text-primary{--tw-text-opacity:1;color:rgb(163 166 255 / var(--tw-text-opacity, 1))}.text-secondary{--tw-text-opacity:1;color:rgb(193 128 255 / var(--tw-text-opacity, 1))}.text-tertiary{--tw-text-opacity:1;color:rgb(255 109 175 / var(--tw-text-opacity, 1))}.opacity-10{opacity:0.1}.opacity-25{opacity:0.25}.opacity-80{opacity:0.8}.mix-blend-lighten{mix-blend-mode:lighten}.shadow-\[0_0_20px_rgba\(163\2c 166\2c 255\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(163,166,255,0.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_20px_40px_rgba\(0\2c 0\2c 0\2c 0\.25\)\2c 0_0_0_1px_rgba\(163\2c 166\2c 255\2c 0\.08\)\]{--tw-shadow:0 20px 40px rgba(0,0,0,0.25),0 0 0 1px rgba(163,166,255,0.08);--tw-shadow-colored:0 20px 40px var(--tw-shadow-color), 0 0 0 1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[120px\]{--tw-blur:blur(120px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-2xl{--tw-backdrop-blur:blur(40px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-1000{transition-duration:1000ms}.duration-300{transition-duration:300ms}.selection\:bg-primary *::selection{--tw-bg-opacity:1;background-color:rgb(163 166 255 / var(--tw-bg-opacity, 1))}.selection\:text-on-primary *::selection{--tw-text-opacity:1;color:rgb(15 0 164 / var(--tw-text-opacity, 1))}.selection\:bg-primary::selection{--tw-bg-opacity:1;background-color:rgb(163 166 255 / var(--tw-bg-opacity, 1))}.selection\:text-on-primary::selection{--tw-text-opacity:1;color:rgb(15 0 164 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-primary\/30:hover{border-color:rgb(163 166 255 / 0.3)}.hover\:border-primary\/50:hover{border-color:rgb(163 166 255 / 0.5)}.hover\:border-secondary\/30:hover{border-color:rgb(193 128 255 / 0.3)}.hover\:border-tertiary\/30:hover{border-color:rgb(255 109 175 / 0.3)}.hover\:bg-surface-container-high:hover{--tw-bg-opacity:1;background-color:rgb(34 27 55 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#c180ff\]:hover{--tw-text-opacity:1;color:rgb(193 128 255 / var(--tw-text-opacity, 1))}.hover\:text-\[\#ff6daf\]:hover{--tw-text-opacity:1;color:rgb(255 109 175 / var(--tw-text-opacity, 1))}.hover\:text-primary:hover{--tw-text-opacity:1;color:rgb(163 166 255 / var(--tw-text-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-primary\/20{background-color:rgb(163 166 255 / 0.2)}.group:hover .group-hover\:bg-secondary\/20{background-color:rgb(193 128 255 / 0.2)}.group:hover .group-hover\:bg-tertiary\/20{background-color:rgb(255 109 175 / 0.2)}.group:hover .group-hover\:opacity-40{opacity:0.4}.group:hover .group-hover\:duration-200{transition-duration:200ms}@media (min-width: 768px){.md\:block{display:block}.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:p-24{padding:6rem}.md\:text-left{text-align:left}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-7xl{font-size:4.5rem;line-height:1}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style></head>
+    <style>
+        *,
+        ::before,
+        ::after {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        ::backdrop {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
+        *,
+        ::after,
+        ::before {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #e5e7eb
+        }
+
+        ::after,
+        ::before {
+            --tw-content: ''
+        }
+
+        :host,
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -moz-tab-size: 4;
+            tab-size: 4;
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        body {
+            margin: 0;
+            line-height: inherit
+        }
+
+        hr {
+            height: 0;
+            color: inherit;
+            border-top-width: 1px
+        }
+
+        abbr:where([title]) {
+            -webkit-text-decoration: underline dotted;
+            text-decoration: underline dotted
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit
+        }
+
+        b,
+        strong {
+            font-weight: bolder
+        }
+
+        code,
+        kbd,
+        pre,
+        samp {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            font-size: 1em
+        }
+
+        small {
+            font-size: 80%
+        }
+
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline
+        }
+
+        sub {
+            bottom: -.25em
+        }
+
+        sup {
+            top: -.5em
+        }
+
+        table {
+            text-indent: 0;
+            border-color: inherit;
+            border-collapse: collapse
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
+            font-family: inherit;
+            font-feature-settings: inherit;
+            font-variation-settings: inherit;
+            font-size: 100%;
+            font-weight: inherit;
+            line-height: inherit;
+            letter-spacing: inherit;
+            color: inherit;
+            margin: 0;
+            padding: 0
+        }
+
+        button,
+        select {
+            text-transform: none
+        }
+
+        button,
+        input:where([type=button]),
+        input:where([type=reset]),
+        input:where([type=submit]) {
+            -webkit-appearance: button;
+            background-color: transparent;
+            background-image: none
+        }
+
+        :-moz-focusring {
+            outline: auto
+        }
+
+        :-moz-ui-invalid {
+            box-shadow: none
+        }
+
+        progress {
+            vertical-align: baseline
+        }
+
+        ::-webkit-inner-spin-button,
+        ::-webkit-outer-spin-button {
+            height: auto
+        }
+
+        [type=search] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px
+        }
+
+        ::-webkit-search-decoration {
+            -webkit-appearance: none
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit
+        }
+
+        summary {
+            display: list-item
+        }
+
+        blockquote,
+        dd,
+        dl,
+        figure,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        hr,
+        p,
+        pre {
+            margin: 0
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0
+        }
+
+        legend {
+            padding: 0
+        }
+
+        menu,
+        ol,
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        dialog {
+            padding: 0
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            opacity: 1;
+            color: #9ca3af
+        }
+
+        [role=button],
+        button {
+            cursor: pointer
+        }
+
+        :disabled {
+            cursor: default
+        }
+
+        audio,
+        canvas,
+        embed,
+        iframe,
+        img,
+        object,
+        svg,
+        video {
+            display: block;
+            vertical-align: middle
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto
+        }
+
+        [hidden]:where(:not([hidden=until-found])) {
+            display: none
+        }
+
+        [type='text'],
+        input:where(:not([type])),
+        [type='email'],
+        [type='url'],
+        [type='password'],
+        [type='number'],
+        [type='date'],
+        [type='datetime-local'],
+        [type='month'],
+        [type='search'],
+        [type='tel'],
+        [type='time'],
+        [type='week'],
+        [multiple],
+        textarea,
+        select {
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: #fff;
+            border-color: #6b7280;
+            border-width: 1px;
+            border-radius: 0px;
+            padding-top: 0.5rem;
+            padding-right: 0.75rem;
+            padding-bottom: 0.5rem;
+            padding-left: 0.75rem;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            --tw-shadow: 0 0 #0000;
+        }
+
+        [type='text']:focus,
+        input:where(:not([type])):focus,
+        [type='email']:focus,
+        [type='url']:focus,
+        [type='password']:focus,
+        [type='number']:focus,
+        [type='date']:focus,
+        [type='datetime-local']:focus,
+        [type='month']:focus,
+        [type='search']:focus,
+        [type='tel']:focus,
+        [type='time']:focus,
+        [type='week']:focus,
+        [multiple]:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            --tw-ring-inset: var(--tw-empty,
+                    /*!*/
+                    /*!*/
+                );
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: #2563eb;
+            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            border-color: #2563eb
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #6b7280;
+            opacity: 1
+        }
+
+        ::-webkit-datetime-edit-fields-wrapper {
+            padding: 0
+        }
+
+        ::-webkit-date-and-time-value {
+            min-height: 1.5em;
+            text-align: inherit
+        }
+
+        ::-webkit-datetime-edit {
+            display: inline-flex
+        }
+
+        ::-webkit-datetime-edit,
+        ::-webkit-datetime-edit-year-field,
+        ::-webkit-datetime-edit-month-field,
+        ::-webkit-datetime-edit-day-field,
+        ::-webkit-datetime-edit-hour-field,
+        ::-webkit-datetime-edit-minute-field,
+        ::-webkit-datetime-edit-second-field,
+        ::-webkit-datetime-edit-millisecond-field,
+        ::-webkit-datetime-edit-meridiem-field {
+            padding-top: 0;
+            padding-bottom: 0
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            print-color-adjust: exact
+        }
+
+        [multiple],
+        [size]:where(select:not([size="1"])) {
+            background-image: initial;
+            background-position: initial;
+            background-repeat: unset;
+            background-size: initial;
+            padding-right: 0.75rem;
+            print-color-adjust: unset
+        }
+
+        [type='checkbox'],
+        [type='radio'] {
+            -webkit-appearance: none;
+            appearance: none;
+            padding: 0;
+            print-color-adjust: exact;
+            display: inline-block;
+            vertical-align: middle;
+            background-origin: border-box;
+            -webkit-user-select: none;
+            user-select: none;
+            flex-shrink: 0;
+            height: 1rem;
+            width: 1rem;
+            color: #2563eb;
+            background-color: #fff;
+            border-color: #6b7280;
+            border-width: 1px;
+            --tw-shadow: 0 0 #0000
+        }
+
+        [type='checkbox'] {
+            border-radius: 0px
+        }
+
+        [type='radio'] {
+            border-radius: 100%
+        }
+
+        [type='checkbox']:focus,
+        [type='radio']:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            --tw-ring-inset: var(--tw-empty,
+                    /*!*/
+                    /*!*/
+                );
+            --tw-ring-offset-width: 2px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: #2563eb;
+            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)
+        }
+
+        [type='checkbox']:checked,
+        [type='radio']:checked {
+            border-color: transparent;
+            background-color: currentColor;
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat
+        }
+
+        [type='checkbox']:checked {
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+
+        @media (forced-colors: active) {
+            [type='checkbox']:checked {
+                -webkit-appearance: auto;
+                appearance: auto
+            }
+        }
+
+        [type='radio']:checked {
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+        }
+
+        @media (forced-colors: active) {
+            [type='radio']:checked {
+                -webkit-appearance: auto;
+                appearance: auto
+            }
+        }
+
+        [type='checkbox']:checked:hover,
+        [type='checkbox']:checked:focus,
+        [type='radio']:checked:hover,
+        [type='radio']:checked:focus {
+            border-color: transparent;
+            background-color: currentColor
+        }
+
+        [type='checkbox']:indeterminate {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
+            border-color: transparent;
+            background-color: currentColor;
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        @media (forced-colors: active) {
+            [type='checkbox']:indeterminate {
+                -webkit-appearance: auto;
+                appearance: auto
+            }
+        }
+
+        [type='checkbox']:indeterminate:hover,
+        [type='checkbox']:indeterminate:focus {
+            border-color: transparent;
+            background-color: currentColor
+        }
+
+        [type='file'] {
+            background: unset;
+            border-color: inherit;
+            border-width: 0;
+            border-radius: 0;
+            padding: 0;
+            font-size: unset;
+            line-height: inherit
+        }
+
+        [type='file']:focus {
+            outline: 1px solid ButtonText;
+            outline: 1px auto -webkit-focus-ring-color
+        }
+
+        .fixed {
+            position: fixed
+        }
+
+        .absolute {
+            position: absolute
+        }
+
+        .relative {
+            position: relative
+        }
+
+        .-inset-1 {
+            inset: -0.25rem
+        }
+
+        .inset-0 {
+            inset: 0px
+        }
+
+        .-left-20 {
+            left: -5rem
+        }
+
+        .-right-20 {
+            right: -5rem
+        }
+
+        .bottom-1\/4 {
+            bottom: 25%
+        }
+
+        .bottom-8 {
+            bottom: 2rem
+        }
+
+        .left-0 {
+            left: 0px
+        }
+
+        .left-8 {
+            left: 2rem
+        }
+
+        .right-8 {
+            right: 2rem
+        }
+
+        .top-0 {
+            top: 0px
+        }
+
+        .top-1\/4 {
+            top: 25%
+        }
+
+        .z-10 {
+            z-index: 10
+        }
+
+        .z-50 {
+            z-index: 50
+        }
+
+        .mx-2 {
+            margin-left: 0.5rem;
+            margin-right: 0.5rem
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .mb-10 {
+            margin-bottom: 2.5rem
+        }
+
+        .mb-12 {
+            margin-bottom: 3rem
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem
+        }
+
+        .mb-20 {
+            margin-bottom: 5rem
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem
+        }
+
+        .mt-4 {
+            margin-top: 1rem
+        }
+
+        .flex {
+            display: flex
+        }
+
+        .inline-flex {
+            display: inline-flex
+        }
+
+        .grid {
+            display: grid
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .aspect-square {
+            aspect-ratio: 1 / 1
+        }
+
+        .h-1 {
+            height: 0.25rem
+        }
+
+        .h-10 {
+            height: 2.5rem
+        }
+
+        .h-14 {
+            height: 3.5rem
+        }
+
+        .h-2 {
+            height: 0.5rem
+        }
+
+        .h-20 {
+            height: 5rem
+        }
+
+        .h-8 {
+            height: 2rem
+        }
+
+        .h-\[500px\] {
+            height: 500px
+        }
+
+        .h-full {
+            height: 100%
+        }
+
+        .min-h-\[921px\] {
+            min-height: 921px
+        }
+
+        .w-10 {
+            width: 2.5rem
+        }
+
+        .w-14 {
+            width: 3.5rem
+        }
+
+        .w-2 {
+            width: 0.5rem
+        }
+
+        .w-2\/3 {
+            width: 66.666667%
+        }
+
+        .w-\[500px\] {
+            width: 500px
+        }
+
+        .w-full {
+            width: 100%
+        }
+
+        .w-px {
+            width: 1px
+        }
+
+        .max-w-2xl {
+            max-width: 42rem
+        }
+
+        .max-w-6xl {
+            max-width: 72rem
+        }
+
+        .max-w-lg {
+            max-width: 32rem
+        }
+
+        .max-w-xl {
+            max-width: 36rem
+        }
+
+        .flex-1 {
+            flex: 1 1 0%
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .5
+            }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr))
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .flex-col {
+            flex-direction: column
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap
+        }
+
+        .items-center {
+            align-items: center
+        }
+
+        .justify-center {
+            justify-content: center
+        }
+
+        .justify-between {
+            justify-content: space-between
+        }
+
+        .gap-12 {
+            gap: 3rem
+        }
+
+        .gap-16 {
+            gap: 4rem
+        }
+
+        .gap-2 {
+            gap: 0.5rem
+        }
+
+        .gap-3 {
+            gap: 0.75rem
+        }
+
+        .gap-4 {
+            gap: 1rem
+        }
+
+        .gap-6 {
+            gap: 1.5rem
+        }
+
+        .gap-8 {
+            gap: 2rem
+        }
+
+        .overflow-hidden {
+            overflow: hidden
+        }
+
+        .rounded-2xl {
+            border-radius: 1rem
+        }
+
+        .rounded-\[2rem\] {
+            border-radius: 2rem
+        }
+
+        .rounded-\[3rem\] {
+            border-radius: 3rem
+        }
+
+        .rounded-full {
+            border-radius: 9999px
+        }
+
+        .rounded-xl {
+            border-radius: 0.75rem
+        }
+
+        .border {
+            border-width: 1px
+        }
+
+        .border-b-2 {
+            border-bottom-width: 2px
+        }
+
+        .border-t {
+            border-top-width: 1px
+        }
+
+        .border-\[\#4a445c\]\/20 {
+            border-color: rgb(74 68 92 / 0.2)
+        }
+
+        .border-\[\#a3a6ff\] {
+            --tw-border-opacity: 1;
+            border-color: rgb(163 166 255 / var(--tw-border-opacity, 1))
+        }
+
+        .border-primary\/20 {
+            border-color: rgb(163 166 255 / 0.2)
+        }
+
+        .border-white\/5 {
+            border-color: rgb(255 255 255 / 0.05)
+        }
+
+        .bg-\[\#100b20\] {
+            --tw-bg-opacity: 1;
+            background-color: rgb(16 11 32 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-\[\#100b20\]\/70 {
+            background-color: rgb(16 11 32 / 0.7)
+        }
+
+        .bg-background {
+            --tw-bg-opacity: 1;
+            background-color: rgb(16 11 32 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-on-surface {
+            --tw-bg-opacity: 1;
+            background-color: rgb(234 225 255 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-outline-variant\/20 {
+            background-color: rgb(74 68 92 / 0.2)
+        }
+
+        .bg-primary\/10 {
+            background-color: rgb(163 166 255 / 0.1)
+        }
+
+        .bg-primary\/20 {
+            background-color: rgb(163 166 255 / 0.2)
+        }
+
+        .bg-secondary\/10 {
+            background-color: rgb(193 128 255 / 0.1)
+        }
+
+        .bg-secondary\/20 {
+            background-color: rgb(193 128 255 / 0.2)
+        }
+
+        .bg-surface {
+            --tw-bg-opacity: 1;
+            background-color: rgb(16 11 32 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-surface-container {
+            --tw-bg-opacity: 1;
+            background-color: rgb(28 21 47 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-surface-container-high {
+            --tw-bg-opacity: 1;
+            background-color: rgb(34 27 55 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-surface-container-low {
+            --tw-bg-opacity: 1;
+            background-color: rgb(21 16 39 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-surface-container-low\/30 {
+            background-color: rgb(21 16 39 / 0.3)
+        }
+
+        .bg-surface-variant {
+            --tw-bg-opacity: 1;
+            background-color: rgb(40 33 64 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-tertiary {
+            --tw-bg-opacity: 1;
+            background-color: rgb(255 109 175 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-tertiary\/10 {
+            background-color: rgb(255 109 175 / 0.1)
+        }
+
+        .bg-\[radial-gradient\(circle_at_50\%_50\%\2c rgba\(163\2c 166\2c 255\2c 0\.1\)\2c transparent\)\] {
+            background-image: radial-gradient(circle at 50% 50%, rgba(163, 166, 255, 0.1), transparent)
+        }
+
+        .bg-gradient-to-r {
+            background-image: linear-gradient(to right, var(--tw-gradient-stops))
+        }
+
+        .bg-gradient-to-t {
+            background-image: linear-gradient(to top, var(--tw-gradient-stops))
+        }
+
+        .from-background {
+            --tw-gradient-from: #100b20 var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(16 11 32 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .from-primary {
+            --tw-gradient-from: #a3a6ff var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(163 166 255 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .via-transparent {
+            --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)
+        }
+
+        .to-secondary {
+            --tw-gradient-to: #c180ff var(--tw-gradient-to-position)
+        }
+
+        .to-transparent {
+            --tw-gradient-to: transparent var(--tw-gradient-to-position)
+        }
+
+        .object-cover {
+            object-fit: cover
+        }
+
+        .p-12 {
+            padding: 3rem
+        }
+
+        .p-6 {
+            padding: 1.5rem
+        }
+
+        .p-8 {
+            padding: 2rem
+        }
+
+        .px-10 {
+            padding-left: 2.5rem;
+            padding-right: 2.5rem
+        }
+
+        .px-3 {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem
+        }
+
+        .px-5 {
+            padding-left: 1.25rem;
+            padding-right: 1.25rem
+        }
+
+        .px-8 {
+            padding-left: 2rem;
+            padding-right: 2rem
+        }
+
+        .py-1 {
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem
+        }
+
+        .py-12 {
+            padding-top: 3rem;
+            padding-bottom: 3rem
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem
+        }
+
+        .py-20 {
+            padding-top: 5rem;
+            padding-bottom: 5rem
+        }
+
+        .py-24 {
+            padding-top: 6rem;
+            padding-bottom: 6rem
+        }
+
+        .py-32 {
+            padding-top: 8rem;
+            padding-bottom: 8rem
+        }
+
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem
+        }
+
+        .py-5 {
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem
+        }
+
+        .pb-1 {
+            padding-bottom: 0.25rem
+        }
+
+        .pt-20 {
+            padding-top: 5rem
+        }
+
+        .text-left {
+            text-align: left
+        }
+
+        .text-center {
+            text-align: center
+        }
+
+        .font-\[\'Plus_Jakarta_Sans\'\] {
+            font-family: 'Plus Jakarta Sans'
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+            line-height: 2.25rem
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+            line-height: 2.5rem
+        }
+
+        .text-5xl {
+            font-size: 3rem;
+            line-height: 1
+        }
+
+        .text-6xl {
+            font-size: 3.75rem;
+            line-height: 1
+        }
+
+        .text-\[10px\] {
+            font-size: 10px
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+            line-height: 1.75rem
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+            line-height: 1.25rem
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+            line-height: 1.75rem
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+            line-height: 1rem
+        }
+
+        .font-black {
+            font-weight: 900
+        }
+
+        .font-bold {
+            font-weight: 700
+        }
+
+        .font-extrabold {
+            font-weight: 800
+        }
+
+        .font-medium {
+            font-weight: 500
+        }
+
+        .font-semibold {
+            font-weight: 600
+        }
+
+        .uppercase {
+            text-transform: uppercase
+        }
+
+        .leading-\[1\.1\] {
+            line-height: 1.1
+        }
+
+        .leading-relaxed {
+            line-height: 1.625
+        }
+
+        .leading-tight {
+            line-height: 1.25
+        }
+
+        .tracking-\[0\.1em\] {
+            letter-spacing: 0.1em
+        }
+
+        .tracking-tight {
+            letter-spacing: -0.025em
+        }
+
+        .tracking-tighter {
+            letter-spacing: -0.05em
+        }
+
+        .tracking-wider {
+            letter-spacing: 0.05em
+        }
+
+        .tracking-widest {
+            letter-spacing: 0.1em
+        }
+
+        .text-\[\#6063ee\] {
+            --tw-text-opacity: 1;
+            color: rgb(96 99 238 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#a3a6ff\] {
+            --tw-text-opacity: 1;
+            color: rgb(163 166 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#afa7c3\] {
+            --tw-text-opacity: 1;
+            color: rgb(175 167 195 / var(--tw-text-opacity, 1))
+        }
+
+        .text-\[\#eae1ff\] {
+            --tw-text-opacity: 1;
+            color: rgb(234 225 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-background {
+            --tw-text-opacity: 1;
+            color: rgb(16 11 32 / var(--tw-text-opacity, 1))
+        }
+
+        .text-on-primary {
+            --tw-text-opacity: 1;
+            color: rgb(15 0 164 / var(--tw-text-opacity, 1))
+        }
+
+        .text-on-surface {
+            --tw-text-opacity: 1;
+            color: rgb(234 225 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-on-surface-variant {
+            --tw-text-opacity: 1;
+            color: rgb(175 167 195 / var(--tw-text-opacity, 1))
+        }
+
+        .text-primary {
+            --tw-text-opacity: 1;
+            color: rgb(163 166 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-secondary {
+            --tw-text-opacity: 1;
+            color: rgb(193 128 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-tertiary {
+            --tw-text-opacity: 1;
+            color: rgb(255 109 175 / var(--tw-text-opacity, 1))
+        }
+
+        .opacity-10 {
+            opacity: 0.1
+        }
+
+        .opacity-25 {
+            opacity: 0.25
+        }
+
+        .opacity-80 {
+            opacity: 0.8
+        }
+
+        .mix-blend-lighten {
+            mix-blend-mode: lighten
+        }
+
+        .shadow-\[0_0_20px_rgba\(163\2c 166\2c 255\2c 0\.3\)\] {
+            --tw-shadow: 0 0 20px rgba(163, 166, 255, 0.3);
+            --tw-shadow-colored: 0 0 20px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-\[0_20px_40px_rgba\(0\2c 0\2c 0\2c 0\.25\)\2c 0_0_0_1px_rgba\(163\2c 166\2c 255\2c 0\.08\)\] {
+            --tw-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(163, 166, 255, 0.08);
+            --tw-shadow-colored: 0 20px 40px var(--tw-shadow-color), 0 0 0 1px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .blur {
+            --tw-blur: blur(8px);
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+        }
+
+        .blur-\[120px\] {
+            --tw-blur: blur(120px);
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+        }
+
+        .backdrop-blur-2xl {
+            --tw-backdrop-blur: blur(40px);
+            -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+            backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+        }
+
+        .transition {
+            transition-property: color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .transition-colors {
+            transition-property: color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .transition-transform {
+            transition-property: transform;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .duration-1000 {
+            transition-duration: 1000ms
+        }
+
+        .duration-300 {
+            transition-duration: 300ms
+        }
+
+        .selection\:bg-primary *::selection {
+            --tw-bg-opacity: 1;
+            background-color: rgb(163 166 255 / var(--tw-bg-opacity, 1))
+        }
+
+        .selection\:text-on-primary *::selection {
+            --tw-text-opacity: 1;
+            color: rgb(15 0 164 / var(--tw-text-opacity, 1))
+        }
+
+        .selection\:bg-primary::selection {
+            --tw-bg-opacity: 1;
+            background-color: rgb(163 166 255 / var(--tw-bg-opacity, 1))
+        }
+
+        .selection\:text-on-primary::selection {
+            --tw-text-opacity: 1;
+            color: rgb(15 0 164 / var(--tw-text-opacity, 1))
+        }
+
+        .hover\:scale-105:hover {
+            --tw-scale-x: 1.05;
+            --tw-scale-y: 1.05;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .hover\:border-primary\/30:hover {
+            border-color: rgb(163 166 255 / 0.3)
+        }
+
+        .hover\:border-primary\/50:hover {
+            border-color: rgb(163 166 255 / 0.5)
+        }
+
+        .hover\:border-secondary\/30:hover {
+            border-color: rgb(193 128 255 / 0.3)
+        }
+
+        .hover\:border-tertiary\/30:hover {
+            border-color: rgb(255 109 175 / 0.3)
+        }
+
+        .hover\:bg-surface-container-high:hover {
+            --tw-bg-opacity: 1;
+            background-color: rgb(34 27 55 / var(--tw-bg-opacity, 1))
+        }
+
+        .hover\:text-\[\#c180ff\]:hover {
+            --tw-text-opacity: 1;
+            color: rgb(193 128 255 / var(--tw-text-opacity, 1))
+        }
+
+        .hover\:text-\[\#ff6daf\]:hover {
+            --tw-text-opacity: 1;
+            color: rgb(255 109 175 / var(--tw-text-opacity, 1))
+        }
+
+        .hover\:text-primary:hover {
+            --tw-text-opacity: 1;
+            color: rgb(163 166 255 / var(--tw-text-opacity, 1))
+        }
+
+        .active\:scale-95:active {
+            --tw-scale-x: .95;
+            --tw-scale-y: .95;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .group:hover .group-hover\:translate-x-1 {
+            --tw-translate-x: 0.25rem;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .group:hover .group-hover\:scale-110 {
+            --tw-scale-x: 1.1;
+            --tw-scale-y: 1.1;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .group:hover .group-hover\:bg-primary\/20 {
+            background-color: rgb(163 166 255 / 0.2)
+        }
+
+        .group:hover .group-hover\:bg-secondary\/20 {
+            background-color: rgb(193 128 255 / 0.2)
+        }
+
+        .group:hover .group-hover\:bg-tertiary\/20 {
+            background-color: rgb(255 109 175 / 0.2)
+        }
+
+        .group:hover .group-hover\:opacity-40 {
+            opacity: 0.4
+        }
+
+        .group:hover .group-hover\:duration-200 {
+            transition-duration: 200ms
+        }
+
+        @media (min-width: 768px) {
+            .md\:block {
+                display: block
+            }
+
+            .md\:flex {
+                display: flex
+            }
+
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+
+            .md\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+
+            .md\:flex-row {
+                flex-direction: row
+            }
+
+            .md\:items-end {
+                align-items: flex-end
+            }
+
+            .md\:p-24 {
+                padding: 6rem
+            }
+
+            .md\:text-left {
+                text-align: left
+            }
+
+            .md\:text-5xl {
+                font-size: 3rem;
+                line-height: 1
+            }
+
+            .md\:text-6xl {
+                font-size: 3.75rem;
+                line-height: 1
+            }
+
+            .md\:text-7xl {
+                font-size: 4.5rem;
+                line-height: 1
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+    </style>
+</head>
+
 <body class="bg-background text-on-surface selection:bg-primary selection:text-on-primary" data-mode="connect">
-<!-- Top Navigation -->
-<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-[#100b20]/70 backdrop-blur-2xl shadow-[0_20px_40px_rgba(0,0,0,0.25),0_0_0_1px_rgba(163,166,255,0.08)]">
-<div class="text-2xl font-black tracking-tighter text-[#eae1ff]">HireMind</div>
-<div class="hidden md:flex items-center gap-8 font-['Plus_Jakarta_Sans'] text-sm tracking-tight">
-<a class="text-[#a3a6ff] border-b-2 border-[#a3a6ff] pb-1 font-bold hover:text-[#c180ff] transition-colors duration-300" href="#">Dashboard</a>
-<a class="text-[#afa7c3] font-medium hover:text-[#c180ff] transition-colors duration-300" href="upload.html">Candidates</a>
-<a class="text-[#afa7c3] font-medium hover:text-[#c180ff] transition-colors duration-300" href="#">Analytics</a>
-</div>
-<div class="flex items-center gap-4">
-<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
-<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">settings</button>
-<div class="h-8 w-px bg-outline-variant/20 mx-2"></div>
-<a href="upload.html"><button class="px-5 py-2 electric-gradient text-on-primary font-bold rounded-xl active:scale-95 transition-transform text-sm">Create Job</button>
-</div>
-</nav></a>
-<main class="pt-20">
-<!-- Hero Section -->
-<section class="relative min-h-[921px] flex items-center justify-center overflow-hidden px-8">
-<!-- Background Orbs -->
-<div class="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]"></div>
-<div class="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px]"></div>
-<div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
-<div class="text-left">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-primary/20 mb-6">
-<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
-<span class="text-[10px] font-bold uppercase tracking-[0.1em] text-tertiary"><br/></span>
-</div>
-<h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter text-on-surface leading-[1.1] mb-8">
+    <!-- Top Navigation -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-[#100b20]/70 backdrop-blur-2xl shadow-[0_20px_40px_rgba(0,0,0,0.25),0_0_0_1px_rgba(163,166,255,0.08)]">
+        <div class="text-2xl font-black tracking-tighter text-[#eae1ff]">HireMind</div>
+        <div class="hidden md:flex items-center gap-8 font-['Plus_Jakarta_Sans'] text-sm tracking-tight">
+            <a class="text-[#a3a6ff] border-b-2 border-[#a3a6ff] pb-1 font-bold hover:text-[#c180ff] transition-colors duration-300"
+                href="#">Dashboard</a>
+            <a class="text-[#afa7c3] font-medium hover:text-[#c180ff] transition-colors duration-300"
+                href="upload.html">Candidates</a>
+            <a class="text-[#afa7c3] font-medium hover:text-[#c180ff] transition-colors duration-300"
+                href="#">Analytics</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button
+                class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+            <button
+                class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">settings</button>
+            <div class="h-8 w-px bg-outline-variant/20 mx-2"></div>
+            <a href="upload.html"><button
+                    class="px-5 py-2 electric-gradient text-on-primary font-bold rounded-xl active:scale-95 transition-transform text-sm">Create
+                    Job</button>
+        </div>
+    </nav></a>
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[921px] flex items-center justify-center overflow-hidden px-8">
+            <!-- Background Orbs -->
+            <div class="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px]">
+            </div>
+            <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+                <div class="text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-primary/20 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.1em] text-tertiary"><br /></span>
+                    </div>
+                    <h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter text-on-surface leading-[1.1] mb-8">
                         Hire Smarter Today by <span class="text-primary text-glow">Learning</span> From Yesterday
                     </h1>
-<p class="text-lg text-on-surface-variant leading-relaxed mb-10 max-w-lg">
-                        Build a recruitment engine that never forgets. HireMind's AI memory syncs with your historical data to predict long-term success and eliminate hiring regret.
+                    <p class="text-lg text-on-surface-variant leading-relaxed mb-10 max-w-lg">
+                        Build a recruitment engine that never forgets. HireMind's AI memory syncs with your historical
+                        data to predict long-term success and eliminate hiring regret.
                     </p>
-<div class="flex flex-wrap gap-4">
-<a href="upload.html">
-    <button class="px-8 py-4 electric-gradient text-on-primary font-bold rounded-xl shadow-[0_0_20px_rgba(163,166,255,0.3)] hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
-        Start Memory Sync
-        <span class="material-symbols-outlined text-sm">bolt</span>
-    </button>
-</a>
-</div>
-</div>
-<div class="relative group">
-<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-[2rem] blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
-<div class="relative rounded-[2rem] overflow-hidden ghost-border aspect-square bg-surface-container-low">
-<img class="w-full h-full object-cover opacity-80 mix-blend-lighten" data-alt="Futuristic digital brain visualization with glowing nodes and neural network connections in deep violet and indigo space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGT1Dvyn6C3aL9w-FJ7u57_Mn05aHskHwUcFXpXq5GJqY8zXEDn0Mb8lxrFCwZib7pfqyGDMKmMjSFkyOs5DOdgAObEZgfrAosWJnhlqyVoBe6v8QSgd_JtP4KosS8tpTdNkBkmDRK4tY1Nso4tjS5kpLSMqyTqkIsZu7YHjlHeFORxTuFkWofG8bkVrY321YVEH14GWuZnFXvWchnhsu48th_VHa5poFF1zPlTWRalJ08HV6GPcM7nVeK-PhjEcb0gkP9_o2Fk3He"/>
-<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
-<div class="absolute bottom-8 left-8 right-8 glass-panel p-6 rounded-2xl border border-white/5">
-<div class="flex items-center gap-4 mb-4">
-<div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
-<span class="material-symbols-outlined text-secondary">memory</span>
-</div>
-<div>
-<p class="text-xs font-bold text-secondary uppercase tracking-wider">System Status</p>
-<p class="text-sm font-medium text-on-surface">Memory Processing Active</p>
-</div>
-</div>
-<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
-<div class="w-2/3 h-full electric-gradient"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Role Quick Select -->
-<section class="py-20 px-8 relative bg-surface-container-low/30">
-<div class="max-w-6xl mx-auto">
-<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest text-center mb-10">Select your active hiring vertical</h3>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-primary transition-transform group-hover:scale-110">code</span>
-<span class="text-sm font-semibold">Frontend</span>
-</button>
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-secondary transition-transform group-hover:scale-110">terminal</span>
-<span class="text-sm font-semibold">Backend</span>
-</button>
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-tertiary transition-transform group-hover:scale-110">layers</span>
-<span class="text-sm font-semibold">Fullstack</span>
-</button>
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-primary transition-transform group-hover:scale-110">cloud_done</span>
-<span class="text-sm font-semibold">DevOps</span>
-</button>
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-secondary transition-transform group-hover:scale-110">dashboard_customize</span>
-<span class="text-sm font-semibold">Product Manager</span>
-</button>
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-tertiary transition-transform group-hover:scale-110">query_stats</span>
-<span class="text-sm font-semibold">Data Scientist</span>
-</button>
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-primary transition-transform group-hover:scale-110">smartphone</span>
-<span class="text-sm font-semibold">Mobile Engineer</span>
-</button>
-<button class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
-<span class="material-symbols-outlined text-3xl text-secondary transition-transform group-hover:scale-110">draw</span>
-<span class="text-sm font-semibold">UI/UX Designer</span>
-</button>
-</div>
-</div>
-</section>
-<!-- Stats Section -->
-<section class="py-24 px-8">
-<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
-<div class="text-center md:text-left flex-1">
-<p class="text-5xl md:text-7xl font-black text-on-surface tracking-tighter mb-2">94%</p>
-<p class="text-sm font-bold uppercase tracking-widest text-primary">Matching Accuracy</p>
-<p class="mt-4 text-on-surface-variant text-sm">Verified across 10k+ enterprise hires.</p>
-</div>
-<div class="h-20 w-px bg-outline-variant/20 hidden md:block"></div>
-<div class="text-center md:text-left flex-1">
-<p class="text-5xl md:text-7xl font-black text-on-surface tracking-tighter mb-2">3x</p>
-<p class="text-sm font-bold uppercase tracking-widest text-secondary">Faster Pipeline</p>
-<p class="mt-4 text-on-surface-variant text-sm">From screening to signature in record time.</p>
-</div>
-<div class="h-20 w-px bg-outline-variant/20 hidden md:block"></div>
-<div class="text-center md:text-left flex-1">
-<p class="text-5xl md:text-7xl font-black text-on-surface tracking-tighter mb-2">60%</p>
-<p class="text-sm font-bold uppercase tracking-widest text-tertiary">Lower Attrition</p>
-<p class="mt-4 text-on-surface-variant text-sm">Predicting culture fit before day one.</p>
-</div>
-</div>
-</section>
-<!-- Features Grid -->
-<section class="py-32 px-8 bg-surface">
-<div class="max-w-6xl mx-auto">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
-<div class="max-w-2xl">
-<h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-6 leading-tight">Neural Recruiting Infrastructure</h2>
-<p class="text-on-surface-variant text-lg">Harness the power of temporal intelligence to decode candidate DNA.</p>
-</div>
-<a class="text-secondary font-bold flex items-center gap-2 group" href="#">
-                        Explore all features 
-                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
-</a>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Feature 1 -->
-<div class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-primary/30 transition-all group">
-<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-colors">
-<span class="material-symbols-outlined text-primary text-3xl">history_edu</span>
-</div>
-<h4 class="text-xl font-bold mb-4">Hindsight Memory</h4>
-<p class="text-on-surface-variant text-sm leading-relaxed">AI that remembers every "almost-hire" and successful onboarding to refine future search parameters instantly.</p>
-</div>
-<!-- Feature 2 -->
-<div class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-secondary/30 transition-all group">
-<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary/20 transition-colors">
-<span class="material-symbols-outlined text-secondary text-3xl">hub</span>
-</div>
-<h4 class="text-xl font-bold mb-4">Similarity Engine</h4>
-<p class="text-on-surface-variant text-sm leading-relaxed">Map candidate profiles against your top performers' growth trajectories to find hidden clones of your best talent.</p>
-</div>
-<!-- Feature 3 -->
-<div class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-tertiary/30 transition-all group">
-<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-8 group-hover:bg-tertiary/20 transition-colors">
-<span class="material-symbols-outlined text-tertiary text-3xl">warning_amber</span>
-</div>
-<h4 class="text-xl font-bold mb-4">Risk Score</h4>
-<p class="text-on-surface-variant text-sm leading-relaxed">Identify churn risks and skill gaps before you extend an offer using high-resolution predictive modeling.</p>
-</div>
-<!-- Feature 4 -->
-<div class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-primary/30 transition-all group">
-<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-colors">
-<span class="material-symbols-outlined text-primary text-3xl">balance</span>
-</div>
-<h4 class="text-xl font-bold mb-4">Bias Detection</h4>
-<p class="text-on-surface-variant text-sm leading-relaxed">Active monitoring layers that scrub resume identifiers and focus purely on merit-based success signals.</p>
-</div>
-<!-- Feature 5 -->
-<div class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-secondary/30 transition-all group">
-<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary/20 transition-colors">
-<span class="material-symbols-outlined text-secondary text-3xl">search_insights</span>
-</div>
-<h4 class="text-xl font-bold mb-4">Talent Detection</h4>
-<p class="text-on-surface-variant text-sm leading-relaxed">Uncover latent potential in non-traditional profiles that standard ATS systems typically overlook.</p>
-</div>
-<!-- Feature 6 -->
-<div class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-tertiary/30 transition-all group">
-<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-8 group-hover:bg-tertiary/20 transition-colors">
-<span class="material-symbols-outlined text-tertiary text-3xl">auto_graph</span>
-</div>
-<h4 class="text-xl font-bold mb-4">Retention Prediction</h4>
-<p class="text-on-surface-variant text-sm leading-relaxed">Scientific projections on candidate longevity based on historical market mobility and company culture alignment.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- CTA Section -->
-<section class="py-20 px-8">
-<div class="max-w-6xl mx-auto rounded-[3rem] overflow-hidden relative p-12 md:p-24 text-center">
-<div class="absolute inset-0 electric-gradient opacity-10"></div>
-<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(163,166,255,0.1),transparent)]"></div>
-<div class="relative z-10">
-<h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-8">Ready to evolve your hiring?</h2>
-<p class="text-on-surface-variant text-lg mb-12 max-w-xl mx-auto">Join the 500+ talent teams building the future of work with HireMind AI Memory.</p>
-<div class="flex flex-col md:flex-row gap-6 justify-center">
-<button class="px-10 py-5 bg-on-surface text-background font-black rounded-2xl hover:scale-105 active:scale-95 transition-all">Get Started Free</button>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 bg-[#100b20] border-t border-[#4a445c]/20">
-<div class="flex flex-col gap-4">
-<div class="text-lg font-bold text-[#eae1ff]">HireMind</div>
-</div>
-<div class="flex gap-8 font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#afa7c3]">
-<a class="hover:text-[#ff6daf] transition-all" href="index.html">Privacy</a>
-<a class="hover:text-[#ff6daf] transition-all" href="index.html">Terms</a>
-<a class="hover:text-[#ff6daf] transition-all" href="index.html">API Status</a>
-<a class="hover:text-[#ff6daf] transition-all" href="index.html">Security</a>
-</div>
-<div class="flex gap-4">
-<a class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary transition-all" href="#">
-<span class="material-symbols-outlined text-lg">public</span>
-</a>
-<a class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary transition-all" href="#">
-<span class="material-symbols-outlined text-lg">mail</span>
-</a>
-</div>
-</footer>
-</body></html>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="upload.html">
+                            <button
+                                class="px-8 py-4 electric-gradient text-on-primary font-bold rounded-xl shadow-[0_0_20px_rgba(163,166,255,0.3)] hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                                Start Memory Sync
+                                <span class="material-symbols-outlined text-sm">bolt</span>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-[2rem] blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200">
+                    </div>
+                    <div
+                        class="relative rounded-[2rem] overflow-hidden ghost-border aspect-square bg-surface-container-low">
+                        <img class="w-full h-full object-cover opacity-80 mix-blend-lighten"
+                            data-alt="Futuristic digital brain visualization with glowing nodes and neural network connections in deep violet and indigo space"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGT1Dvyn6C3aL9w-FJ7u57_Mn05aHskHwUcFXpXq5GJqY8zXEDn0Mb8lxrFCwZib7pfqyGDMKmMjSFkyOs5DOdgAObEZgfrAosWJnhlqyVoBe6v8QSgd_JtP4KosS8tpTdNkBkmDRK4tY1Nso4tjS5kpLSMqyTqkIsZu7YHjlHeFORxTuFkWofG8bkVrY321YVEH14GWuZnFXvWchnhsu48th_VHa5poFF1zPlTWRalJ08HV6GPcM7nVeK-PhjEcb0gkP9_o2Fk3He" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent">
+                        </div>
+                        <div class="absolute bottom-8 left-8 right-8 glass-panel p-6 rounded-2xl border border-white/5">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-secondary">memory</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-secondary uppercase tracking-wider">System Status
+                                    </p>
+                                    <p class="text-sm font-medium text-on-surface">Memory Processing Active</p>
+                                </div>
+                            </div>
+                            <div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+                                <div class="w-2/3 h-full electric-gradient"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Role Quick Select -->
+        <section class="py-20 px-8 relative bg-surface-container-low/30">
+            <div class="max-w-6xl mx-auto">
+                <h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest text-center mb-10">Select
+                    your active hiring vertical</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-primary transition-transform group-hover:scale-110">code</span>
+                        <span class="text-sm font-semibold">Frontend</span>
+                    </button>
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-secondary transition-transform group-hover:scale-110">terminal</span>
+                        <span class="text-sm font-semibold">Backend</span>
+                    </button>
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-tertiary transition-transform group-hover:scale-110">layers</span>
+                        <span class="text-sm font-semibold">Fullstack</span>
+                    </button>
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-primary transition-transform group-hover:scale-110">cloud_done</span>
+                        <span class="text-sm font-semibold">DevOps</span>
+                    </button>
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-secondary transition-transform group-hover:scale-110">dashboard_customize</span>
+                        <span class="text-sm font-semibold">Product Manager</span>
+                    </button>
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-tertiary transition-transform group-hover:scale-110">query_stats</span>
+                        <span class="text-sm font-semibold">Data Scientist</span>
+                    </button>
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-primary transition-transform group-hover:scale-110">smartphone</span>
+                        <span class="text-sm font-semibold">Mobile Engineer</span>
+                    </button>
+                    <button
+                        class="p-6 rounded-2xl glass-panel ghost-border hover:border-primary/50 transition-all flex flex-col items-center gap-3 group">
+                        <span
+                            class="material-symbols-outlined text-3xl text-secondary transition-transform group-hover:scale-110">draw</span>
+                        <span class="text-sm font-semibold">UI/UX Designer</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-32 px-8 relative overflow-hidden" id="how-it-works">
+            <div
+                class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent">
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-20 reveal">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high border border-primary/20 mb-6">
+                        <span class="material-symbols-outlined text-primary text-sm">route</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-primary">Simple 4-Step
+                            Process</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-6 leading-tight">
+                        From Upload to <span class="text-primary text-glow">Perfect Hire</span></h2>
+                    <p class="text-on-surface-variant text-lg max-w-2xl mx-auto">Our AI memory engine handles the heavy
+                        lifting — you focus on building relationships.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                    <!-- Connector lines (desktop only) -->
+                    <div class="hidden md:block absolute top-[3.5rem] left-[12.5%] w-[75%] h-[2px]">
+                        <div class="h-full w-full"
+                            style="background: linear-gradient(90deg, #a3a6ff33, #c180ff33, #ff6daf33);"></div>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center group reveal" style="transition-delay: 0.1s;">
+                        <div
+                            class="step-number w-[4.5rem] h-[4.5rem] rounded-full electric-gradient flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(163,166,255,0.25)] group-hover:shadow-[0_0_40px_rgba(163,166,255,0.4)] transition-shadow z-10">
+                            <span class="text-2xl font-black text-white">1</span>
+                        </div>
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-2xl">upload_file</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-on-surface">Upload Resumes</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Drag & drop resumes in any format.
+                            Our parser extracts every detail automatically.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center group reveal" style="transition-delay: 0.2s;">
+                        <div
+                            class="step-number w-[4.5rem] h-[4.5rem] rounded-full bg-secondary flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(193,128,255,0.25)] group-hover:shadow-[0_0_40px_rgba(193,128,255,0.4)] transition-shadow z-10">
+                            <span class="text-2xl font-black text-white">2</span>
+                        </div>
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-4 group-hover:bg-secondary/20 transition-colors">
+                            <span class="material-symbols-outlined text-secondary text-2xl">neurology</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-on-surface">AI Analysis</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Neural networks cross-reference
+                            candidates against your historical hiring memory.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center group reveal" style="transition-delay: 0.3s;">
+                        <div
+                            class="step-number w-[4.5rem] h-[4.5rem] rounded-full bg-tertiary flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(255,109,175,0.25)] group-hover:shadow-[0_0_40px_rgba(255,109,175,0.4)] transition-shadow z-10">
+                            <span class="text-2xl font-black text-white">3</span>
+                        </div>
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-4 group-hover:bg-tertiary/20 transition-colors">
+                            <span class="material-symbols-outlined text-tertiary text-2xl">link</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-on-surface">Smart Matching</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Precision-ranked candidate lists with
+                            culture fit, skill match and growth potential scores.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center text-center group reveal" style="transition-delay: 0.4s;">
+                        <div
+                            class="step-number w-[4.5rem] h-[4.5rem] rounded-full electric-gradient flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(163,166,255,0.25)] group-hover:shadow-[0_0_40px_rgba(163,166,255,0.4)] transition-shadow z-10">
+                            <span class="text-2xl font-black text-white">4</span>
+                        </div>
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-2xl">handshake</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-on-surface">Hire with Confidence</h4>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Make data-backed offers knowing the
+                            AI has predicted long-term success.</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent">
+            </div>
+        </section>
+        <!-- Stats Section -->
+        <section class="py-24 px-8">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+                <div class="text-center md:text-left flex-1">
+                    <p class="text-5xl md:text-7xl font-black text-on-surface tracking-tighter mb-2">94%</p>
+                    <p class="text-sm font-bold uppercase tracking-widest text-primary">Matching Accuracy</p>
+                    <p class="mt-4 text-on-surface-variant text-sm">Verified across 10k+ enterprise hires.</p>
+                </div>
+                <div class="h-20 w-px bg-outline-variant/20 hidden md:block"></div>
+                <div class="text-center md:text-left flex-1">
+                    <p class="text-5xl md:text-7xl font-black text-on-surface tracking-tighter mb-2">3x</p>
+                    <p class="text-sm font-bold uppercase tracking-widest text-secondary">Faster Pipeline</p>
+                    <p class="mt-4 text-on-surface-variant text-sm">From screening to signature in record time.</p>
+                </div>
+                <div class="h-20 w-px bg-outline-variant/20 hidden md:block"></div>
+                <div class="text-center md:text-left flex-1">
+                    <p class="text-5xl md:text-7xl font-black text-on-surface tracking-tighter mb-2">60%</p>
+                    <p class="text-sm font-bold uppercase tracking-widest text-tertiary">Lower Attrition</p>
+                    <p class="mt-4 text-on-surface-variant text-sm">Predicting culture fit before day one.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Features Grid -->
+        <section class="py-32 px-8 bg-surface">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
+                    <div class="max-w-2xl">
+                        <h2
+                            class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-6 leading-tight">
+                            Neural Recruiting Infrastructure</h2>
+                        <p class="text-on-surface-variant text-lg">Harness the power of temporal intelligence to decode
+                            candidate DNA.</p>
+                    </div>
+                    <a class="text-secondary font-bold flex items-center gap-2 group" href="#">
+                        Explore all features
+                        <span
+                            class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div
+                        class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-primary/30 transition-all group">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-3xl">history_edu</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Hindsight Memory</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">AI that remembers every "almost-hire"
+                            and successful onboarding to refine future search parameters instantly.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div
+                        class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-secondary/30 transition-all group">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary/20 transition-colors">
+                            <span class="material-symbols-outlined text-secondary text-3xl">hub</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Similarity Engine</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Map candidate profiles against your
+                            top performers' growth trajectories to find hidden clones of your best talent.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div
+                        class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-tertiary/30 transition-all group">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-8 group-hover:bg-tertiary/20 transition-colors">
+                            <span class="material-symbols-outlined text-tertiary text-3xl">warning_amber</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Risk Score</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Identify churn risks and skill gaps
+                            before you extend an offer using high-resolution predictive modeling.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div
+                        class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-primary/30 transition-all group">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-3xl">balance</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Bias Detection</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Active monitoring layers that scrub
+                            resume identifiers and focus purely on merit-based success signals.</p>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div
+                        class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-secondary/30 transition-all group">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary/20 transition-colors">
+                            <span class="material-symbols-outlined text-secondary text-3xl">search_insights</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Talent Detection</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Uncover latent potential in
+                            non-traditional profiles that standard ATS systems typically overlook.</p>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div
+                        class="p-8 rounded-[2rem] bg-surface-container border border-white/5 hover:border-tertiary/30 transition-all group">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-8 group-hover:bg-tertiary/20 transition-colors">
+                            <span class="material-symbols-outlined text-tertiary text-3xl">auto_graph</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Retention Prediction</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Scientific projections on candidate
+                            longevity based on historical market mobility and company culture alignment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Live Demo Section -->
+        <section class="py-32 px-8 relative bg-surface-container-low/30" id="live-demo">
+            <div
+                class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-secondary/20 to-transparent">
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high border border-secondary/20 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-secondary">Interactive
+                            Preview</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-6 leading-tight">
+                        See the <span class="text-secondary" style="text-shadow: 0 0 20px rgba(193,128,255,0.4);">AI
+                            Memory</span> in Action</h2>
+                    <p class="text-on-surface-variant text-lg max-w-2xl mx-auto">Watch how HireMind analyzes a candidate
+                        in real-time. Click below to start the demo.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div
+                        class="demo-container rounded-[2rem] bg-surface-container border border-white/5 overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.3),0_0_0_1px_rgba(163,166,255,0.06)] reveal">
+                        <!-- Demo Header Bar -->
+                        <div
+                            class="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-surface-container-high/50">
+                            <div class="flex items-center gap-3">
+                                <div class="flex gap-1.5">
+                                    <div class="w-3 h-3 rounded-full bg-error/60"></div>
+                                    <div class="w-3 h-3 rounded-full bg-tertiary/40"></div>
+                                    <div class="w-3 h-3 rounded-full bg-primary/40"></div>
+                                </div>
+                                <span class="text-xs font-medium text-on-surface-variant">HireMind AI Console</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-primary animate-pulse" id="demo-status-dot"></span>
+                                <span class="text-xs text-on-surface-variant" id="demo-status-text">Ready</span>
+                            </div>
+                        </div>
+
+                        <!-- Demo Content -->
+                        <div class="p-8 md:p-10">
+                            <!-- Initial State -->
+                            <div id="demo-initial" class="text-center py-12">
+                                <div
+                                    class="w-24 h-24 mx-auto rounded-full bg-secondary/10 flex items-center justify-center mb-6">
+                                    <span class="material-symbols-outlined text-secondary text-5xl">smart_toy</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-on-surface mb-3">Try the AI Analysis</h3>
+                                <p class="text-on-surface-variant text-sm mb-8 max-w-md mx-auto">Click below to simulate
+                                    analyzing a sample candidate profile through the HireMind memory engine.</p>
+                                <button id="demo-start-btn" onclick="startDemo()"
+                                    class="px-8 py-4 electric-gradient text-on-primary font-bold rounded-xl shadow-[0_0_30px_rgba(163,166,255,0.3)] hover:shadow-[0_0_50px_rgba(163,166,255,0.4)] hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-3">
+                                    <span class="material-symbols-outlined">play_arrow</span>
+                                    Run Sample Analysis
+                                </button>
+                            </div>
+
+                            <!-- Processing State -->
+                            <div id="demo-processing" class="hidden">
+                                <!-- Candidate Info -->
+                                <div class="flex items-center gap-4 mb-8 pb-6 border-b border-white/5">
+                                    <div
+                                        class="w-14 h-14 rounded-2xl electric-gradient flex items-center justify-center font-black text-xl text-white">
+                                        SR</div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-on-surface">Sarah Rodriguez</h4>
+                                        <p class="text-sm text-on-surface-variant">Senior Full-Stack Engineer · 6 years
+                                            exp.</p>
+                                    </div>
+                                    <div
+                                        class="ml-auto hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+                                        <span class="typing-cursor"></span>
+                                        <span class="text-xs font-medium text-primary" id="demo-phase-text">Initializing
+                                            memory scan...</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <!-- Left: Skills Analysis -->
+                                    <div>
+                                        <h5
+                                            class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-4">
+                                            Skill Analysis</h5>
+                                        <div class="space-y-4" id="demo-skills">
+                                            <div class="demo-skill-item" style="opacity: 0;">
+                                                <div class="flex justify-between items-center mb-1.5">
+                                                    <span class="text-sm font-medium text-on-surface">React /
+                                                        Next.js</span>
+                                                    <span class="text-xs font-bold text-primary">94%</span>
+                                                </div>
+                                                <div class="skill-bar h-2 bg-surface-variant">
+                                                    <div class="skill-bar-fill electric-gradient" style="width: 0%;"
+                                                        data-target="94"></div>
+                                                </div>
+                                            </div>
+                                            <div class="demo-skill-item" style="opacity: 0;">
+                                                <div class="flex justify-between items-center mb-1.5">
+                                                    <span class="text-sm font-medium text-on-surface">Node.js /
+                                                        Express</span>
+                                                    <span class="text-xs font-bold text-secondary">88%</span>
+                                                </div>
+                                                <div class="skill-bar h-2 bg-surface-variant">
+                                                    <div class="skill-bar-fill"
+                                                        style="width: 0%; background: linear-gradient(90deg, #c180ff, #9c48ea);"
+                                                        data-target="88"></div>
+                                                </div>
+                                            </div>
+                                            <div class="demo-skill-item" style="opacity: 0;">
+                                                <div class="flex justify-between items-center mb-1.5">
+                                                    <span class="text-sm font-medium text-on-surface">Python /
+                                                        Django</span>
+                                                    <span class="text-xs font-bold text-tertiary">76%</span>
+                                                </div>
+                                                <div class="skill-bar h-2 bg-surface-variant">
+                                                    <div class="skill-bar-fill"
+                                                        style="width: 0%; background: linear-gradient(90deg, #ff6daf, #fa53a4);"
+                                                        data-target="76"></div>
+                                                </div>
+                                            </div>
+                                            <div class="demo-skill-item" style="opacity: 0;">
+                                                <div class="flex justify-between items-center mb-1.5">
+                                                    <span class="text-sm font-medium text-on-surface">PostgreSQL /
+                                                        MongoDB</span>
+                                                    <span class="text-xs font-bold text-primary">82%</span>
+                                                </div>
+                                                <div class="skill-bar h-2 bg-surface-variant">
+                                                    <div class="skill-bar-fill electric-gradient" style="width: 0%;"
+                                                        data-target="82"></div>
+                                                </div>
+                                            </div>
+                                            <div class="demo-skill-item" style="opacity: 0;">
+                                                <div class="flex justify-between items-center mb-1.5">
+                                                    <span class="text-sm font-medium text-on-surface">AWS / Docker /
+                                                        CI-CD</span>
+                                                    <span class="text-xs font-bold text-secondary">71%</span>
+                                                </div>
+                                                <div class="skill-bar h-2 bg-surface-variant">
+                                                    <div class="skill-bar-fill"
+                                                        style="width: 0%; background: linear-gradient(90deg, #c180ff, #9c48ea);"
+                                                        data-target="71"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tags -->
+                                        <div class="mt-6">
+                                            <h5
+                                                class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-3">
+                                                Detected Strengths</h5>
+                                            <div class="flex flex-wrap gap-2" id="demo-tags"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right: Match Score -->
+                                    <div>
+                                        <h5
+                                            class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-4">
+                                            Match Score</h5>
+                                        <div class="flex flex-col items-center py-4">
+                                            <!-- Circular Progress -->
+                                            <div class="relative mb-6">
+                                                <svg class="match-score-ring" width="160" height="160"
+                                                    viewBox="0 0 160 160">
+                                                    <circle cx="80" cy="80" r="68" fill="none"
+                                                        stroke="rgba(74,68,92,0.3)" stroke-width="8" />
+                                                    <circle id="demo-ring" cx="80" cy="80" r="68" fill="none"
+                                                        stroke="url(#scoreGrad)" stroke-width="8" stroke-linecap="round"
+                                                        stroke-dasharray="427.26" stroke-dashoffset="427.26" />
+                                                    <defs>
+                                                        <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%"
+                                                            y2="100%">
+                                                            <stop offset="0%" stop-color="#a3a6ff" />
+                                                            <stop offset="50%" stop-color="#c180ff" />
+                                                            <stop offset="100%" stop-color="#ff6daf" />
+                                                        </linearGradient>
+                                                    </defs>
+                                                </svg>
+                                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                                    <span class="text-4xl font-black text-on-surface"
+                                                        id="demo-score">0</span>
+                                                    <span
+                                                        class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Match</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Sub-scores -->
+                                            <div class="w-full space-y-3" id="demo-subscores">
+                                                <div class="flex justify-between items-center p-3 rounded-xl bg-surface-variant/30 demo-subscore"
+                                                    style="opacity: 0;">
+                                                    <div class="flex items-center gap-2">
+                                                        <span
+                                                            class="material-symbols-outlined text-primary text-sm">psychology</span>
+                                                        <span class="text-sm text-on-surface">Culture Fit</span>
+                                                    </div>
+                                                    <span class="text-sm font-bold text-primary">92%</span>
+                                                </div>
+                                                <div class="flex justify-between items-center p-3 rounded-xl bg-surface-variant/30 demo-subscore"
+                                                    style="opacity: 0;">
+                                                    <div class="flex items-center gap-2">
+                                                        <span
+                                                            class="material-symbols-outlined text-secondary text-sm">trending_up</span>
+                                                        <span class="text-sm text-on-surface">Growth Potential</span>
+                                                    </div>
+                                                    <span class="text-sm font-bold text-secondary">87%</span>
+                                                </div>
+                                                <div class="flex justify-between items-center p-3 rounded-xl bg-surface-variant/30 demo-subscore"
+                                                    style="opacity: 0;">
+                                                    <div class="flex items-center gap-2">
+                                                        <span
+                                                            class="material-symbols-outlined text-tertiary text-sm">timer</span>
+                                                        <span class="text-sm text-on-surface">Retention
+                                                            Likelihood</span>
+                                                    </div>
+                                                    <span class="text-sm font-bold text-tertiary">95%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Memory Insight -->
+                                <div id="demo-insight"
+                                    class="mt-8 p-5 rounded-2xl bg-primary/5 border border-primary/10"
+                                    style="opacity: 0;">
+                                    <div class="flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-primary mt-0.5">auto_awesome</span>
+                                        <div>
+                                            <h5 class="text-sm font-bold text-primary mb-1">Memory Insight</h5>
+                                            <p class="text-sm text-on-surface-variant leading-relaxed">This candidate's
+                                                profile closely matches <strong class="text-on-surface">3 of your
+                                                    top-performing hires</strong> from the past 18 months. Historical
+                                                data suggests a <strong class="text-on-surface">93% probability</strong>
+                                                of long-term success in this role. Recommended: <span
+                                                    class="text-primary font-semibold">Fast-track to final
+                                                    interview.</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Reset button -->
+                                <div class="text-center mt-8" id="demo-reset" style="opacity: 0;">
+                                    <button onclick="resetDemo()"
+                                        class="px-6 py-3 rounded-xl glass-panel ghost-border hover:border-primary/40 text-sm font-semibold text-on-surface-variant hover:text-primary transition-all inline-flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm">replay</span>
+                                        Run Again
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-secondary/20 to-transparent">
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-32 px-8" id="testimonials">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high border border-tertiary/20 mb-6">
+                        <span class="material-symbols-outlined text-tertiary text-sm">favorite</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-tertiary">Trusted by
+                            Leaders</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-6 leading-tight">
+                        What Hiring Teams <span class="text-tertiary"
+                            style="text-shadow: 0 0 20px rgba(255,109,175,0.4);">Are Saying</span></h2>
+                    <p class="text-on-surface-variant text-lg max-w-2xl mx-auto">Join hundreds of talent teams already
+                        transforming their hiring with AI memory.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card p-8 rounded-[2rem] bg-surface-container border border-white/5 reveal"
+                        style="transition-delay: 0.1s;">
+                        <div class="flex items-center gap-1 mb-4">
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-on-surface text-sm leading-relaxed mb-6">"HireMind's memory engine completely
+                            changed how we hire engineers. Our time-to-fill dropped by <span
+                                class="text-primary font-semibold">65%</span> and the quality of hires has never been
+                            higher. It's like having a recruiter with perfect memory."</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold text-sm text-white">
+                                AK</div>
+                            <div>
+                                <p class="text-sm font-semibold text-on-surface">Ananya Krishnan</p>
+                                <p class="text-xs text-on-surface-variant">VP of Engineering · TechNova</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card p-8 rounded-[2rem] bg-surface-container border border-white/5 reveal"
+                        style="transition-delay: 0.2s;">
+                        <div class="flex items-center gap-1 mb-4">
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-on-surface text-sm leading-relaxed mb-6">"The bias detection feature alone was
+                            worth it. We've built a 40% more diverse team in just 6 months. The AI doesn't just find
+                            candidates — it finds the <span class="text-secondary font-semibold">right</span>
+                            candidates."</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-tertiary flex items-center justify-center font-bold text-sm text-white">
+                                MR</div>
+                            <div>
+                                <p class="text-sm font-semibold text-on-surface">Marcus Rivera</p>
+                                <p class="text-xs text-on-surface-variant">Head of Talent · Prism Labs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card p-8 rounded-[2rem] bg-surface-container border border-white/5 reveal"
+                        style="transition-delay: 0.3s;">
+                        <div class="flex items-center gap-1 mb-4">
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined star-filled text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-on-surface text-sm leading-relaxed mb-6">"We scaled from 50 to 300 engineers in a
+                            year using HireMind. The retention prediction saved us an estimated <span
+                                class="text-tertiary font-semibold">$2.3M</span> in turnover costs. This is the future
+                            of recruitment."</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gradient-to-br from-tertiary to-primary flex items-center justify-center font-bold text-sm text-white">
+                                LW</div>
+                            <div>
+                                <p class="text-sm font-semibold text-on-surface">Lisa Wang</p>
+                                <p class="text-xs text-on-surface-variant">CHRO · CloudScale Inc.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust Logos -->
+                <div class="mt-16 pt-12 border-t border-white/5 reveal">
+                    <p class="text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-8">
+                        Trusted by 500+ companies worldwide</p>
+                    <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-40">
+                        <span class="text-2xl font-black tracking-tighter text-on-surface">TechNova</span>
+                        <span class="text-2xl font-black tracking-tighter text-on-surface">Prism</span>
+                        <span class="text-2xl font-black tracking-tighter text-on-surface">CloudScale</span>
+                        <span class="text-2xl font-black tracking-tighter text-on-surface">NeoHR</span>
+                        <span class="text-2xl font-black tracking-tighter text-on-surface">DataForge</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 px-8">
+            <div class="max-w-6xl mx-auto rounded-[3rem] overflow-hidden relative p-12 md:p-24 text-center">
+                <div class="absolute inset-0 electric-gradient opacity-10"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(163,166,255,0.1),transparent)]">
+                </div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-8">Ready to evolve your hiring?</h2>
+                    <p class="text-on-surface-variant text-lg mb-12 max-w-xl mx-auto">Join the 500+ talent teams
+                        building the future of work with HireMind AI Memory.</p>
+                    <div class="flex flex-col md:flex-row gap-6 justify-center">
+                        <button
+                            class="px-10 py-5 bg-on-surface text-background font-black rounded-2xl hover:scale-105 active:scale-95 transition-all">Get
+                            Started Free</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full bg-[#0a0718] relative overflow-hidden">
+        <!-- Animated gradient divider -->
+        <div class="w-full h-[2px] relative overflow-hidden">
+            <div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,#a3a6ff,#c180ff,#ff6daf,transparent);animation:footerShimmer 4s ease infinite"></div>
+        </div>
+        <style>@keyframes footerShimmer{0%,100%{opacity:.4;transform:scaleX(0.5)}50%{opacity:1;transform:scaleX(1)}}</style>
+
+        <div class="max-w-7xl mx-auto px-8 pt-16 pb-8">
+            <!-- Top Section: 4 columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Column -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#a3a6ff] to-[#6063ee] flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-sm" style="font-variation-settings:'FILL' 1">neurology</span>
+                        </div>
+                        <span class="text-xl font-black tracking-tighter text-[#eae1ff]">HireMind</span>
+                    </div>
+                    <p class="text-sm text-[#afa7c3] leading-relaxed mb-6">AI-powered talent intelligence that transforms how teams discover, evaluate, and hire exceptional candidates.</p>
+                    <!-- System Status -->
+                    <div class="flex items-center gap-2 glass-panel rounded-full px-4 py-2 w-fit">
+                        <span class="w-2 h-2 rounded-full bg-green-400" style="animation:statusPulse 2s ease infinite"></span>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-widest text-green-400">All Systems Operational</span>
+                    </div>
+                    <style>@keyframes statusPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,0.4)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(74,222,128,0)}}</style>
+                </div>
+
+                <!-- Product Links -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-[#a3a6ff] mb-6">Product</h4>
+                    <ul class="space-y-3">
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors flex items-center gap-2 group" href="upload.html"><span class="material-symbols-outlined text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all">arrow_forward</span>AI Screening</a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors flex items-center gap-2 group" href="#"><span class="material-symbols-outlined text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all">arrow_forward</span>Memory Sync</a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors flex items-center gap-2 group" href="#"><span class="material-symbols-outlined text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all">arrow_forward</span>Role Matching</a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors flex items-center gap-2 group" href="#"><span class="material-symbols-outlined text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all">arrow_forward</span>Team Analytics</a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors flex items-center gap-2 group" href="#"><span class="material-symbols-outlined text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all">arrow_forward</span>Integrations</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Links -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-[#c180ff] mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors" href="#">About Us</a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors" href="#">Careers <span class="ml-1 px-1.5 py-0.5 text-[0.6rem] font-bold uppercase rounded-full bg-[#ff6daf]/10 text-[#ff6daf] border border-[#ff6daf]/20">Hiring</span></a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors" href="#">Blog</a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors" href="#">Press Kit</a></li>
+                        <li><a class="text-sm text-[#afa7c3] hover:text-[#eae1ff] transition-colors" href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-[#ff6daf] mb-6">Stay Updated</h4>
+                    <p class="text-sm text-[#afa7c3] mb-4">Get the latest on AI hiring trends and product updates.</p>
+                    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='check';this.querySelector('button').style.color='#4ade80';this.querySelector('input').value='Subscribed!';this.querySelector('input').disabled=true;" class="flex gap-2">
+                        <input type="email" placeholder="your@email.com" class="flex-1 bg-[#1c152f] border border-[#4a445c]/30 rounded-xl px-4 py-2.5 text-sm text-[#eae1ff] focus:ring-1 focus:ring-[#a3a6ff] focus:border-[#a3a6ff] outline-none transition-all placeholder:text-[#6b6580]" />
+                        <button type="submit" class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#a3a6ff] to-[#6063ee] flex items-center justify-center hover:shadow-[0_0_20px_rgba(163,166,255,0.3)] transition-all flex-shrink-0">
+                            <span class="material-symbols-outlined text-white text-sm">send</span>
+                        </button>
+                    </form>
+                    <!-- Social Icons -->
+                    <div class="flex gap-3 mt-6">
+                        <a href="#" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-[#afa7c3] hover:text-[#a3a6ff] hover:border-[#a3a6ff]/30 transition-all"><span class="material-symbols-outlined text-lg">public</span></a>
+                        <a href="#" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-[#afa7c3] hover:text-[#c180ff] hover:border-[#c180ff]/30 transition-all"><span class="material-symbols-outlined text-lg">code</span></a>
+                        <a href="#" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-[#afa7c3] hover:text-[#ff6daf] hover:border-[#ff6daf]/30 transition-all"><span class="material-symbols-outlined text-lg">mail</span></a>
+                        <a href="#" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-[#afa7c3] hover:text-[#eae1ff] hover:border-[#eae1ff]/30 transition-all"><span class="material-symbols-outlined text-lg">chat</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-[#4a445c]/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-[#6b6580]">&copy; 2026 HireMind AI. All rights reserved.</p>
+                <div class="flex gap-6 text-xs text-[#6b6580]">
+                    <a href="#" class="hover:text-[#afa7c3] transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-[#afa7c3] transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-[#afa7c3] transition-colors">Cookie Preferences</a>
+                    <a href="#" class="hover:text-[#afa7c3] transition-colors">GDPR</a>
+                </div>
+                <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-1.5 text-xs text-[#afa7c3] hover:text-[#a3a6ff] transition-colors group">
+                    Back to top
+                    <span class="material-symbols-outlined text-sm group-hover:-translate-y-0.5 transition-transform">arrow_upward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Ambient glow -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[#a3a6ff]/3 rounded-full blur-[120px] pointer-events-none"></div>
+    </footer>
+
+    <script>
+        // Scroll reveal observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Demo state
+        let demoRunning = false;
+
+        function startDemo() {
+            if (demoRunning) return;
+            demoRunning = true;
+
+            const initial = document.getElementById('demo-initial');
+            const processing = document.getElementById('demo-processing');
+            const statusDot = document.getElementById('demo-status-dot');
+            const statusText = document.getElementById('demo-status-text');
+            const phaseText = document.getElementById('demo-phase-text');
+
+            initial.classList.add('hidden');
+            processing.classList.remove('hidden');
+            statusDot.style.background = '#ff6daf';
+            statusText.textContent = 'Processing...';
+
+            // Phase text updates
+            const phases = [
+                'Scanning resume data...',
+                'Cross-referencing memory bank...',
+                'Analyzing skill vectors...',
+                'Computing culture alignment...',
+                'Generating match score...',
+                'Analysis complete ✓'
+            ];
+
+            let phaseIndex = 0;
+            const phaseInterval = setInterval(() => {
+                phaseIndex++;
+                if (phaseIndex < phases.length) {
+                    if (phaseText) phaseText.textContent = phases[phaseIndex];
+                } else {
+                    clearInterval(phaseInterval);
+                }
+            }, 800);
+
+            // Animate skills
+            const skillItems = document.querySelectorAll('.demo-skill-item');
+            skillItems.forEach((item, i) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transition = 'opacity 0.5s ease';
+                    const bar = item.querySelector('.skill-bar-fill');
+                    if (bar) {
+                        setTimeout(() => {
+                            bar.style.width = bar.dataset.target + '%';
+                        }, 100);
+                    }
+                }, 400 + i * 300);
+            });
+
+            // Animate tags
+            const tags = ['Leadership', 'System Design', 'Mentoring', 'Agile', 'API Design', 'Open Source'];
+            const tagColors = ['primary', 'secondary', 'tertiary', 'primary', 'secondary', 'tertiary'];
+            const tagContainer = document.getElementById('demo-tags');
+            tagContainer.innerHTML = '';
+            tags.forEach((tag, i) => {
+                setTimeout(() => {
+                    const el = document.createElement('span');
+                    el.className = `demo-tag px-3 py-1 rounded-full text-xs font-semibold bg-${tagColors[i]}/10 text-${tagColors[i]} border border-${tagColors[i]}/20`;
+                    el.style.animationDelay = '0s';
+                    el.textContent = tag;
+                    tagContainer.appendChild(el);
+                }, 1800 + i * 200);
+            });
+
+            // Animate match score ring
+            setTimeout(() => {
+                const ring = document.getElementById('demo-ring');
+                const circumference = 427.26;
+                const targetScore = 91;
+                const offset = circumference - (circumference * targetScore / 100);
+                ring.style.strokeDashoffset = offset;
+
+                // Animate number
+                const scoreEl = document.getElementById('demo-score');
+                let current = 0;
+                const scoreInterval = setInterval(() => {
+                    current++;
+                    scoreEl.textContent = current + '%';
+                    if (current >= targetScore) clearInterval(scoreInterval);
+                }, 20);
+            }, 1000);
+
+            // Animate sub-scores
+            const subscores = document.querySelectorAll('.demo-subscore');
+            subscores.forEach((item, i) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    item.style.transform = 'translateY(0)';
+                }, 2500 + i * 300);
+            });
+
+            // Show insight
+            setTimeout(() => {
+                const insight = document.getElementById('demo-insight');
+                insight.style.opacity = '1';
+                insight.style.transition = 'opacity 0.8s ease';
+                statusDot.style.background = '#a3a6ff';
+                statusText.textContent = 'Complete';
+            }, 3800);
+
+            // Show reset
+            setTimeout(() => {
+                const reset = document.getElementById('demo-reset');
+                reset.style.opacity = '1';
+                reset.style.transition = 'opacity 0.5s ease';
+                demoRunning = false;
+            }, 4200);
+        }
+
+        function resetDemo() {
+            const initial = document.getElementById('demo-initial');
+            const processing = document.getElementById('demo-processing');
+            const statusDot = document.getElementById('demo-status-dot');
+            const statusText = document.getElementById('demo-status-text');
+            const phaseText = document.getElementById('demo-phase-text');
+
+            processing.classList.add('hidden');
+            initial.classList.remove('hidden');
+            statusDot.style.background = '';
+            statusText.textContent = 'Ready';
+            if (phaseText) phaseText.textContent = 'Initializing memory scan...';
+
+            // Reset skills
+            document.querySelectorAll('.demo-skill-item').forEach(item => {
+                item.style.opacity = '0';
+                const bar = item.querySelector('.skill-bar-fill');
+                if (bar) bar.style.width = '0%';
+            });
+
+            // Reset tags
+            document.getElementById('demo-tags').innerHTML = '';
+
+            // Reset ring
+            const ring = document.getElementById('demo-ring');
+            ring.style.strokeDashoffset = '427.26';
+            document.getElementById('demo-score').textContent = '0';
+
+            // Reset subscores
+            document.querySelectorAll('.demo-subscore').forEach(item => {
+                item.style.opacity = '0';
+            });
+
+            // Reset insight & reset btn
+            document.getElementById('demo-insight').style.opacity = '0';
+            document.getElementById('demo-reset').style.opacity = '0';
+        }
+    </script>
+</body>
+
+</html>

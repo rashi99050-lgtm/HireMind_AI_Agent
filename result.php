@@ -153,47 +153,134 @@ body {
         </div>
 
         <div class="col-span-12 lg:col-span-8 space-y-8">
-            <div class="glass-card rounded-3xl p-8">
-                <div class="flex-grow text-center md:text-left">
-                    <div class="flex flex-col md:flex-row md:items-center gap-4 mb-4">
-                        <h2 class="text-3xl font-black text-white">
-                            <?php echo $candidate['name']; ?>
-                        </h2>
 
-                        <div class="flex gap-2 justify-center md:justify-start">
-                            <span class="bg-[#1b1435] text-[#a3a6ff] text-[10px] font-bold px-3 py-1 rounded-full border border-[#a3a6ff]/20">
-                                <?php echo strtoupper($candidate['role_applied']); ?>
-                            </span>
+    <div class="glass-card rounded-3xl p-8">
+        <div class="flex-grow text-center md:text-left">
+            <div class="flex flex-col md:flex-row md:items-center gap-4 mb-4">
+                <h2 class="text-3xl font-black text-white">
+                    <?php echo $candidate['name']; ?>
+                </h2>
 
-                            <span class="bg-[#1b1435] text-[#a3a6ff] text-[10px] font-bold px-3 py-1 rounded-full border border-[#a3a6ff]/20">
-                                <?php echo strtoupper($candidate['location']); ?>
-                            </span>
-                        </div>
-                    </div>
+                <div class="flex gap-2 justify-center md:justify-start">
+                    <span class="bg-[#1b1435] text-[#a3a6ff] text-[10px] font-bold px-3 py-1 rounded-full border border-[#a3a6ff]/20">
+                        <?php echo strtoupper($candidate['role_applied']); ?>
+                    </span>
 
-                    <p class="text-[#afa7c3] leading-relaxed mb-6 max-w-2xl">
-                        Candidate has experience level: <?php echo $candidate['experience']; ?>.
-                        Education: <?php echo $candidate['education']; ?>.
-                        Core skills include: <?php echo $candidate['skills']; ?>.
-                    </p>
-
-                    <div class="flex gap-4 justify-center md:justify-start">
-                        <a class="text-[#6063ee] flex items-center gap-2 text-sm font-bold" href="#">
-                            <span class="material-symbols-outlined text-base">link</span>
-                            <?php echo $candidate['projects']; ?>
-                        </a>
-
-                        <a class="text-[#6063ee] flex items-center gap-2 text-sm font-bold" href="<?php echo $candidate['resume_file']; ?>" target="_blank">
-                            <span class="material-symbols-outlined text-base">description</span>
-                            Original Resume
-                        </a>
-                    </div>
+                    <span class="bg-[#1b1435] text-[#a3a6ff] text-[10px] font-bold px-3 py-1 rounded-full border border-[#a3a6ff]/20">
+                        <?php echo strtoupper($candidate['location']); ?>
+                    </span>
                 </div>
             </div>
+
+           <div class="glass-card rounded-3xl p-8 mt-8">
+    <h2 class="text-2xl font-bold text-white mb-6">
+        Hindsight Memory Insights
+    </h2>
+
+    <div class="space-y-6">
+
+        <div>
+            <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                Similar Candidates
+            </p>
+            <p class="text-lg text-white">
+                <?php echo $candidate['similar_candidates']; ?>
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                Memory Summary
+            </p>
+            <p class="text-white leading-relaxed">
+                <?php echo $candidate['hindsight_summary']; ?>
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                Confidence Score
+            </p>
+            <p class="text-[#a3a6ff] text-2xl font-bold">
+                <?php echo $candidate['confidence_score']; ?>%
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                Final Reasoning
+            </p>
+            <p class="text-white leading-relaxed">
+                <?php echo $candidate['final_reasoning']; ?>
+            </p>
         </div>
 
     </div>
-</main>
-</body>
-</html>
+</div>
+            <p class="text-[#afa7c3] leading-relaxed mb-6 max-w-2xl">
+                Candidate has experience level: <?php echo $candidate['experience']; ?>.
+                Education: <?php echo $candidate['education']; ?>.
+                Core skills include: <?php echo $candidate['skills']; ?>.
+            </p>
 
+            <div class="flex gap-4 justify-center md:justify-start">
+                <a class="text-[#6063ee] flex items-center gap-2 text-sm font-bold" href="#">
+                    <span class="material-symbols-outlined text-base">link</span>
+                    <?php echo $candidate['projects']; ?>
+                </a>
+
+                <a class="text-[#6063ee] flex items-center gap-2 text-sm font-bold" href="<?php echo $candidate['resume_file']; ?>" target="_blank">
+                    <span class="material-symbols-outlined text-base">description</span>
+                    Original Resume
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card rounded-3xl p-8">
+        <h3 class="text-2xl font-bold mb-6 text-white">
+            Hindsight Memory Insights
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="bg-[#1b1435] rounded-2xl p-6 border border-[#2d2547]">
+                <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                    Memory Summary
+                </p>
+                <p class="text-white leading-relaxed">
+                    <?php echo $candidate['hindsight_summary']; ?>
+                </p>
+            </div>
+
+            <div class="bg-[#1b1435] rounded-2xl p-6 border border-[#2d2547]">
+                <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                    Similar Past Candidates
+                </p>
+                <p class="text-white leading-relaxed">
+                    <?php echo $candidate['similar_candidates']; ?>
+                </p>
+            </div>
+
+            <div class="bg-[#1b1435] rounded-2xl p-6 border border-[#2d2547]">
+                <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                    Confidence Score
+                </p>
+                <p class="text-[#a3a6ff] text-4xl font-black">
+                    <?php echo $candidate['confidence_score']; ?>%
+                </p>
+            </div>
+
+            <div class="bg-[#1b1435] rounded-2xl p-6 border border-[#2d2547]">
+                <p class="text-sm uppercase tracking-wider text-[#afa7c3] mb-2">
+                    Final AI Reasoning
+                </p>
+                <p class="text-white leading-relaxed">
+                    <?php echo $candidate['final_reasoning']; ?>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
